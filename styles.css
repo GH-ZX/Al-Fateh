@@ -365,7 +365,15 @@ p, h1, h2, figure { margin: 0; }
   font-size: 13.5px; font-weight: 700; color: var(--ink-2);
 }
 .back svg { width: 16px; height: 16px; }
-.beacon--dev .beacon__disc img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transform: none; border: 5px solid var(--surface); }
+.beacon__disc .gh { width: 92px; height: 46px; overflow: visible; }
+.gh path { fill: none; stroke-width: 24; stroke-dasharray: 1; stroke-dashoffset: 1; animation: gh-draw 0.9s var(--ease) forwards; }
+.gh__g { stroke: var(--navy); animation-delay: 0.45s !important; }
+.gh__h { stroke: var(--ink); animation-delay: 0.7s !important; }
+.gh .gh__dot { fill: var(--yellow); stroke: none; stroke-dasharray: none; animation: gh-dot 0.6s 1.15s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes gh-draw { to { stroke-dashoffset: 0; } }
+@keyframes gh-dot { from { opacity: 0; transform: scale(.4); } }
+.gh__dot { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .gh path { animation: none; stroke-dashoffset: 0; } }
 .kicker {
   font-size: 12.5px; font-weight: 800; color: var(--yellow-deep);
   letter-spacing: .2px; margin-bottom: 2px;
